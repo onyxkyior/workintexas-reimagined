@@ -5,7 +5,7 @@ Independent research and redesign concept by Jessica Ogwuru, MS Business Analyti
 Unofficial. Not affiliated with or endorsed by the Texas Workforce Commission or Geographic Solutions. The prototype uses made-up data only and connects to no live system.
 
 ## Status
-Discovery, research and PRD done. Prototype of 3 flows built (not deployed). Public pages audited on 17 December 2026; signed-in pages not audited.
+Discovery, research and PRD done. Prototype of 3 flows live at https://workintexas-reimagined.vercel.app (unofficial concept, made-up data). Public pages audited on 17 December 2026; signed-in pages not audited.
 
 ## Layout
 - `docs/01-audit` findings and evidence (personal details and IP addresses covered)
