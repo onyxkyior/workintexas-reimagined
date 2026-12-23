@@ -90,7 +90,7 @@ const HANDMADE: Job[] = [
     requirements: ["Bachelor's degree in a quantitative field", "Python or R"] }),
 ];
 
-export const JOBS: Job[] = [...HANDMADE, ...generateJobs(888)];
+export const JOBS: Job[] = [...HANDMADE, ...generateJobs(931)];
 
 export function findJob(id: string): Job | undefined {
   return JOBS.find((x) => x.id === id);
