@@ -37,3 +37,4 @@ textarea { width: 100%; padding: 0.5rem; font: inherit; border: 1px solid var(--
 details { margin-bottom: var(--s3); }
 summary { cursor: pointer; color: var(--action); font-weight: 700; min-height: 2.75rem; display: list-item; }
 .btn-link { text-align: left; }
+.pager { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-top: var(--s3); }

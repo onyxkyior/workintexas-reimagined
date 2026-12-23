@@ -1,3 +1,4 @@
+import { generateJobs } from "./generated";
 // Synthetic demonstration data. Every employer, job and number here is made up.
 export type PayPeriod = "hour" | "year";
 export type Pay = { min: number; max?: number; per: PayPeriod } | null;
@@ -26,7 +27,7 @@ export const CITIES = [
 
 const j = (o: Job) => o;
 
-export const JOBS: Job[] = [
+const HANDMADE: Job[] = [
   j({ id: "1001", title: "Data Analyst", employer: "Example Health Partners", city: "Dallas", remote: false, schedule: "Full-time",
     pay: { min: 62000, max: 74000, per: "year" }, occupation: "Data Scientists and Analysts", postedDaysAgo: 2, applyMethod: "here",
     summary: "Build weekly reports on clinic visits and help managers read them.",
@@ -88,6 +89,8 @@ export const JOBS: Job[] = [
     duties: ["Analyze delay data", "Model schedule options", "Brief the operations team"],
     requirements: ["Bachelor's degree in a quantitative field", "Python or R"] }),
 ];
+
+export const JOBS: Job[] = [...HANDMADE, ...generateJobs(888)];
 
 export function findJob(id: string): Job | undefined {
   return JOBS.find((x) => x.id === id);

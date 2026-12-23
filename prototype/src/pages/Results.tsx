@@ -9,6 +9,11 @@ export function Results() {
   const [params, setParams] = useSearchParams();
   const f = readFilters(params);
   const jobs = search(f);
+  const PER = 20;
+  const pages = Math.max(1, Math.ceil(jobs.length / PER));
+  const page = Math.min(Math.max(Number(params.get("page")) || 1, 1), pages);
+  const shown = jobs.slice((page - 1) * PER, page * PER);
+  const goPage = (n: number) => { const p = writeFilters(f); if (n > 1) p.set("page", String(n)); setParams(p); };
   const update = (patch: Partial<Filters>) => setParams(writeFilters({ ...f, ...patch }));
 
   const what = f.q ? `"${f.q}"` : "All jobs";
@@ -18,7 +23,7 @@ export function Results() {
   return (
     <Page title={title}>
       <SearchForm key={params.toString()} initial={f} compact />
-      <H1>{jobs.length} {jobs.length === 1 ? "job" : "jobs"}: {title}</H1>
+      <H1>{jobs.length.toLocaleString("en-US")} {jobs.length === 1 ? "job" : "jobs"}: {title}</H1>
       <div className="filters" role="group" aria-label="Filters">
         <button type="button" className="chip" aria-pressed={f.remote} onClick={() => update({ remote: !f.remote })}>Remote allowed</button>
         <button type="button" className="chip" aria-pressed={f.payListed} onClick={() => update({ payListed: !f.payListed })}>Pay listed</button>
@@ -46,7 +51,16 @@ export function Results() {
           <p><button type="button" className="btn-link" onClick={() => setParams(writeFilters({ ...f, remote: false, payListed: false, schedule: "", posted: "" }))}>Clear filters</button></p>
         </div>
       ) : (
-        <ul className="cards">{jobs.map((j) => <JobCard key={j.id} job={j} />)}</ul>
+        <>
+          <ul className="cards">{shown.map((j) => <JobCard key={j.id} job={j} />)}</ul>
+          {pages > 1 && (
+            <nav className="pager" aria-label="Pages of results">
+              {page > 1 && <button type="button" className="btn btn-outline" onClick={() => goPage(page - 1)}>Previous page</button>}
+              <span>Page {page} of {pages}</span>
+              {page < pages && <button type="button" className="btn btn-outline" onClick={() => goPage(page + 1)}>Next page</button>}
+            </nav>
+          )}
+        </>
       )}
     </Page>
   );

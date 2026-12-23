@@ -52,6 +52,14 @@ describe("flows", () => {
     expect(sessionStorage.getItem("wit-concept-account")).not.toContain("000-00-0000");
   });
 
+  it("handles a realistic catalog with pages of 20", async () => {
+    at("/jobs");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("900 jobs");
+    expect(screen.getAllByRole("listitem").filter((li) => li.classList.contains("card"))).toHaveLength(20);
+    await userEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(screen.getByText("Page 2 of 45")).toBeInTheDocument();
+  });
+
   it("saves a job on the device", async () => {
     at("/jobs/1001");
     await userEvent.click(screen.getByRole("button", { name: "Save job" }));
