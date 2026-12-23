@@ -7,6 +7,7 @@ import { formatPay, hourlyEquivalent } from "../lib/pay";
 import { postedLabel } from "../lib/search";
 import { getAccount, getSaved, toggleSaved } from "../lib/store";
 import { NotFound } from "./NotFound";
+import { FitCheck } from "../components/FitCheck";
 
 export function JobPage() {
   const { id = "" } = useParams();
@@ -61,6 +62,7 @@ export function JobPage() {
       <ul>{job.duties.map((d) => <li key={d}>{d}</li>)}</ul>
       <h2>What you need</h2>
       <ul>{job.requirements.map((d) => <li key={d}>{d}</li>)}</ul>
+      <FitCheck job={job} />
     </Page>
   );
 }
